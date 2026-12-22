@@ -17,7 +17,8 @@ That GET response only confirms the function is deployed. Telegram webhook confi
 Add these in Netlify Project configuration → Environment variables. Do not commit their values to GitHub or place them in browser JavaScript.
 
 - `SUPABASE_URL` — URL of the Kost TinTin Supabase project in Sydney.
-- `SUPABASE_SERVICE_ROLE_KEY` — server-only service-role key for that Supabase project.
+- `SUPABASE_SECRET_KEY` — current server-only Supabase Secret API key (starts with `sb_secret_`). Use this preferred option.
+- `SUPABASE_SERVICE_ROLE_KEY` — legacy JWT service_role key, supported only as a fallback if the new Secret API key is unavailable.
 - `TELEGRAM_BOT_TOKEN` — token from BotFather.
 - `TELEGRAM_WEBHOOK_SECRET` — random webhook secret consisting only of letters, numbers, underscores, and hyphens, 1–256 characters.
 - `GEMINI_API_KEY` — Gemini API key (needed for free-form AI answers; command replies can run without it).
@@ -47,7 +48,7 @@ Do not migrate demonstration users, sample verification codes, credentials, or s
 
 ## Security notes
 
-- The service-role key is read only from the server environment and must never be sent to the browser.
+- The Supabase Secret API key is read only from the server environment and must never be sent to the browser. The function sends a current `sb_secret_` key only in the `apikey` header; legacy JWT `service_role` keys also use the Bearer header.
 - The function requires Telegram's webhook secret header.
 - Tenant-only knowledge is queried only after checking the Telegram user's verified status.
 - Tenant verification codes are single-use in this branch.
