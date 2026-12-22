@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kost Tintin — Informasi Resmi, Ketersediaan Kamar &amp; Asisten</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005245',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A6B5C',
+        'light-secondary': '#49645C',
+        'light-secondary-container': '#CBE9DF',
+        'light-on-secondary-container': '#4F6A62',
+        'light-tertiary': '#713728',
+        'light-tertiary-container': '#8E4E3D',
+        'light-on-tertiary-container': '#FFD0C4',
+        'light-surface': '#F7FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container-high': '#E6E9E6',
+        'light-on-surface': '#181C1B',
+        'light-surface-variant': '#DAE5E0',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline-variant': '#BEC9C4',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .modern-kost-bg {
+      background-color: #EEF2F5;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 82, 69, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(194, 94, 62, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 75% 75%, rgba(56, 139, 125, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(217, 155, 102, 0.14) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="modern-kost-bg text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <a href="#beranda" class="flex items-center gap-2.5 rounded">
+        <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">home_work</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-on-surface leading-tight">Kost Tintin</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Pusat Informasi Resmi</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-8">
+        <a href="kamar-fasilitas.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Kamar &amp; Harga</a>
+        <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Fasilitas</a>
+        <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Pengumuman</a>
+        <a href="#aturan" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Tata Tertib</a>
+        <a href="hubungi-kami.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Lokasi</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#asisten-telegram" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+          <span class="text-label-lg">Tanya Asisten</span>
+        </a>
+        <button id="mobile-nav-toggle" type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-white text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-light-outline-variant bg-white">
+      <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+        <a href="index.html" class="font-label text-label-lg py-1.5 text-light-primary">Beranda</a>
+        <a href="kamar-fasilitas.html" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">Kamar &amp; Harga</a>
+        <a href="#fasilitas" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">Fasilitas</a>
+        <a href="#pengumuman" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">Pengumuman</a>
+        <a href="#aturan" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">Tata Tertib</a>
+        <a href="hubungi-kami.html" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">Lokasi &amp; Hubungi Kami</a>
+        <a href="dashboard.html" class="font-label text-label-sm py-2 border-t border-light-outline-variant text-light-primary">Dashboard Admin Kost</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section id="beranda" class="border-b border-light-outline-variant/70 bg-gradient-to-br from-white/50 via-amber-50/40 to-teal-50/50 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-6">
+          <span role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span id="hero-badge" class="text-label-sm tabular-nums">4 kamar tersedia · Update 6 Des 2026</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Hunian nyaman dengan informasi kost yang selalu jelas.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Cek ketersediaan kamar real-time, tarif resmi, fasilitas Wi-Fi dan air, hingga pengumuman terbaru Kost Tintin dalam satu sumber terpusat—tanpa perlu menggulir chat grup yang menumpuk.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#kamar" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+              <span class="text-label-lg">Lihat kamar tersedia</span>
+            </a>
+            <a href="#asisten-telegram" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant transition-colors">
+              <span class="text-label-lg">Buka Asisten</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-white shadow-sm">
+            <img id="hero-img" src="assets/images/kost-tintin-hero.jpg"
+                 onerror="this.onerror=null;this.src='assets/images/room-ac.svg';"
+                 alt="Foto bangunan dan halaman Kost Tintin"
+                 class="w-full h-80 lg:h-96 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ketersediaan Kamar -->
+    <section id="kamar" class="py-12 lg:py-16 bg-white/45 backdrop-blur-[2px] border-b border-light-outline-variant/70">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Ketersediaan kamar &amp; tarif resmi
+            </h2>
+            <p class="text-body-md text-light-on-surface-variant max-w-prose">
+              Data diperbarui langsung oleh pemilik Kost Tintin. Identitas penghuni dirahasiakan demi privasi.
+            </p>
+          </div>
+
+          <div id="filter-group" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status kamar">
+            <button type="button" data-filter="all" class="room-filter-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors">Semua unit (6)</button>
+            <button type="button" data-filter="available" class="room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors">Tersedia (4)</button>
+            <button type="button" data-filter="occupied" class="room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors">Terisi (2)</button>
+          </div>
+        </div>
+
+        <!-- Single Room Type Summary Card -->
+        <div id="room-type-card"></div>
+
+        <!-- Room Units Table -->
+        <div class="w-full overflow-x-auto">
+          <div class="w-full rounded-md bg-white border border-light-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">No. Kamar</th>
+                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Tipe Kamar</th>
+                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Tarif Bulanan</th>
+                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="room-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span id="last-updated-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+          <a href="kamar-fasilitas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+            <span>Lihat detail kamar &amp; fasilitas lengkap</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section id="fasilitas" class="py-12 lg:py-16 bg-transparent border-b border-light-outline-variant/70">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-white">
+            <img src="assets/images/facility-kitchen.svg" alt="Dapur bersama dan area santai Kost Tintin" class="w-full h-80 object-cover">
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Fasilitas &amp; kondisi lingkungan
+            </h2>
+            <p class="text-body-md text-light-on-surface-variant max-w-prose">
+              Seluruh fasilitas diperiksa berkala agar penghuni aktif dapat belajar dan bekerja dengan tenang.
+            </p>
+          </div>
+          <div id="facility-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengumuman & Asisten -->
+    <section id="pengumuman" class="py-12 lg:py-16 bg-white/45 backdrop-blur-[2px] border-b border-light-outline-variant/70">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Arsip pengumuman resmi
+            </h2>
+            <p class="text-body-md text-light-on-surface-variant">
+              Setiap pengumuman dari pemilik tersimpan agar mudah dibaca kembali kapan saja.
+            </p>
+          </div>
+          <div id="announcement-list" class="flex flex-col gap-4"></div>
+        </div>
+
+        <!-- Interactive Assistant -->
+        <div id="asisten-telegram" class="lg:col-span-5">
+          <div class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Tintint Kost Assistant</h3>
+                  <p class="font-mono text-mono-sm text-light-primary">@TintintKostBot · Aktif 24 jam</p>
+                </div>
+              </div>
+              <span id="bot-access-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant text-label-sm">Mode Publik</span>
+            </div>
+
+            <div id="bot-chat-box" class="flex flex-col gap-3 min-h-[210px] max-h-[320px] overflow-y-auto p-4 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="self-start max-w-[88%] p-3 rounded-md bg-white border border-light-outline-variant">
+                <p class="text-body-md text-light-on-surface">
+                  Halo! Pilih topik di bawah atau ketik pertanyaan seputar kamar, tarif, fasilitas, aturan, dan lokasi Kost Tintin:
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-q="/kamar" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">Cek kamar kosong</button>
+              <button type="button" data-q="/fasilitas" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">Info Wi-Fi &amp; air</button>
+              <button type="button" data-q="/aturan" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">Aturan tamu</button>
+            </div>
+
+            <form id="bot-query-form" class="flex items-center gap-2 pt-1">
+              <label for="bot-query-input" class="sr-only">Tulis pertanyaan</label>
+              <input id="bot-query-input" type="text" placeholder="Tanya harga, /pengumuman, atau /lokasi..." class="flex-1 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-body-md focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="submit" aria-label="Kirim pertanyaan" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tata Tertib & Lokasi -->
+    <section id="aturan" class="py-12 lg:py-16 bg-transparent">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 p-6 rounded-md bg-white border border-light-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Tata tertib umum</h2>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">Ringkasan Publik</span>
+          </div>
+          <ul id="rules-list" class="flex flex-col gap-3 text-body-md text-light-on-surface-variant"></ul>
+        </div>
+
+        <div id="lokasi" class="lg:col-span-6 p-6 rounded-md bg-white border border-light-outline-variant flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Lokasi &amp; kontak resmi</h2>
+            <p id="address-text" class="text-body-md text-light-on-surface-variant"></p>
+            <div class="flex flex-col gap-2 pt-2">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-light-primary text-[18px]">call</span>
+                <span id="phone-text" class="font-mono text-mono-md text-light-on-surface tabular-nums"></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-light-primary text-[18px]">schedule</span>
+                <span id="hours-text" class="text-body-md text-light-on-surface-variant"></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="hubungi-kami.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant text-label-lg font-label">
+              <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+              <span>Jadwalkan survei kamar</span>
+            </a>
+            <a id="wa-direct-btn" href="https://wa.me/6281391729208" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-lg font-label">
+              <span class="material-symbols-outlined text-[18px]">chat</span>
+              <span>Chat WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white/90 border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-body-md text-light-on-surface-variant">© 2026 Kost Tintin · Dikelola bersama Tintint Kost Assistant</p>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="kamar-fasilitas.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Ketersediaan Kamar</a>
+        <a href="#pengumuman" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Pengumuman</a>
+        <a href="hubungi-kami.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Hubungi Kami</a>
+        <a href="dashboard.html" class="font-label text-label-sm text-light-primary hover:underline">Dashboard Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/kost-data.js"></script>
+  <script>
+    (function () {
+      const K = window.KostTintin;
+      const state = K.loadState();
+      const summary = K.getSummary(state);
+      const rt = state.roomType;
+
+      // Mobile nav
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) toggle.addEventListener('click', () => drawer.classList.toggle('hidden'));
+
+      // Hero & Location
+      document.getElementById('hero-badge').textContent =
+        `${summary.available} kamar tersedia · Update ${K.formatDateID(state.settings.last_updated, false)}`;
+      document.getElementById('last-updated-label').textContent =
+        `Terakhir diperbarui: ${K.formatDateID(state.settings.last_updated, true)}`;
+      document.getElementById('address-text').textContent = state.settings.official_address;
+      document.getElementById('phone-text').textContent = state.settings.official_phone_label;
+      document.getElementById('hours-text').textContent = `Jadwal survei kamar: ${state.settings.survey_hours_compact}`;
+      document.getElementById('wa-direct-btn').href =
+        `https://wa.me/${state.settings.official_phone_wa}?text=${encodeURIComponent('Halo Ibu Trinari, saya ingin menanyakan ketersediaan kamar di Kost Tintin.')}`;
+
+      // Room Type Summary Card
+      const availBadge = summary.available > 0
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span><span class="text-label-sm tabular-nums">${summary.available} Tersedia</span></span>`
+        : `<span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant shrink-0"><span class="text-label-sm">Penuh</span></span>`;
+
+      document.getElementById('room-type-card').innerHTML = `
+        <article class="p-6 rounded-md bg-white border border-light-outline-variant flex flex-col gap-4">
+          <header class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface">${K.escapeHtml(rt.name)}</h3>
+              <p class="font-label text-label-sm text-light-on-surface-variant mt-1">${K.escapeHtml(rt.dimensions)} · ${K.escapeHtml(rt.floors_info)}</p>
+            </div>
+            ${availBadge}
+          </header>
+          <p class="font-mono text-headline-md text-light-primary tabular-nums">${K.formatRupiah(rt.monthly_price)}<span class="text-body-md text-light-on-surface-variant font-body">/bln</span></p>
+          <p class="text-body-md text-light-on-surface-variant">${K.escapeHtml(rt.description)}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${rt.facilities.map((f) => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface"><span class="material-symbols-outlined text-light-primary text-[16px]">${K.escapeHtml(f.icon)}</span>${K.escapeHtml(f.label)}</span>`).join('')}
+          </div>
+        </article>`;
+
+      // Filter button counts
+      const filterBtns = document.querySelectorAll('.room-filter-btn');
+      filterBtns[0].textContent = `Semua unit (${summary.total})`;
+      filterBtns[1].textContent = `Tersedia (${summary.available})`;
+      filterBtns[2].textContent = `Terisi (${summary.occupied})`;
+
+      function renderRooms(filter) {
+        const tbody = document.getElementById('room-table-body');
+        const rows = state.units.filter((u) => filter === 'all' || u.status === filter);
+        tbody.innerHTML = rows.map((u) => `
+          <tr class="hover:bg-light-surface-container-low transition-colors">
+            <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">${K.escapeHtml(u.room_number)}</td>
+            <td class="px-5 py-4 text-body-md text-light-on-surface">${K.escapeHtml(rt.name)} · ${K.escapeHtml(u.floor)}</td>
+            <td class="px-5 py-4 font-mono text-mono-md ${u.status === 'available' ? 'text-light-on-surface' : 'text-light-on-surface-variant'} tabular-nums">${K.formatRupiah(rt.monthly_price)}/bln</td>
+            <td class="px-5 py-4">${K.statusBadgeHtml(u.status)}</td>
+          </tr>`).join('');
+      }
+      renderRooms('all');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.className = 'room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors';
+          });
+          btn.className = 'room-filter-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors';
+          renderRooms(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Facilities
+      document.getElementById('facility-grid').innerHTML = state.facilities.map((f) => `
+        <div class="p-4 rounded-md bg-white border border-light-outline-variant flex items-start gap-3">
+          <span class="material-symbols-outlined text-light-primary text-[22px] mt-0.5">${K.escapeHtml(f.icon)}</span>
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface">${K.escapeHtml(f.title)}</h3>
+            <p class="text-body-md text-light-on-surface-variant mt-0.5">${K.escapeHtml(f.content)}</p>
+          </div>
+        </div>`).join('');
+
+      // Announcements
+      document.getElementById('announcement-list').innerHTML = state.announcements.map((a) => {
+        const badge = K.categoryBadgeInfo(a.category);
+        return `
+          <article class="p-5 rounded-md bg-white border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-title text-title-md text-light-on-surface">${K.escapeHtml(a.title)}</h3>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full shrink-0 ${badge.cls} text-label-sm">${badge.label}</span>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">${K.escapeHtml(a.body)}</p>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${K.escapeHtml(a.created_at)}</span>
+          </article>`;
+      }).join('');
+
+      // Rules
+      document.getElementById('rules-list').innerHTML =
+        state.rules.map((r) => `<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5">check_circle</span><span>${K.escapeHtml(r)}</span></li>`).join('') +
+        `<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5">lock</span><span>Tata tertib internal lengkap &amp; password Wi-Fi hanya diakses penghuni terverifikasi.</span></li>`;
+
+      // Assistant chat
+      const chatBox = document.getElementById('bot-chat-box');
+      const accessBadge = document.getElementById('bot-access-badge');
+      let isVerified = sessionStorage.getItem('kost_tintin_verified') === '1';
+
+      function updateBadge() {
+        if (isVerified) {
+          accessBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm';
+          accessBadge.textContent = 'Penghuni Aktif';
+        }
+      }
+      updateBadge();
+
+      function sendChat(text) {
+        const trimmed = (text || '').trim();
+        if (!trimmed) return;
+        const uDiv = document.createElement('div');
+        uDiv.className = 'self-end max-w-[85%] p-3 rounded-md bg-light-primary text-light-on-primary text-body-md';
+        uDiv.textContent = trimmed;
+        chatBox.appendChild(uDiv);
+
+        const typing = document.createElement('div');
+        typing.className = 'self-start px-3 py-2 rounded-md bg-white border border-light-outline-variant text-body-md text-light-on-surface-variant italic';
+        typing.textContent = 'Tintint Kost Assistant sedang mengetik...';
+        chatBox.appendChild(typing);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        setTimeout(() => {
+          typing.remove();
+          const res = K.answerAssistant(trimmed, isVerified);
+          isVerified = res.verified;
+          updateBadge();
+
+          const bDiv = document.createElement('div');
+          bDiv.className = 'self-start max-w-[90%] p-3 rounded-md bg-white border border-light-outline-variant flex flex-col gap-2';
+          let html = `<p class="text-body-md text-light-on-surface whitespace-pre-line">${K.escapeHtml(res.reply)}</p>`;
+          if (res.suggestions && res.suggestions.length) {
+            html += '<div class="flex flex-wrap gap-1.5 pt-1">' +
+              res.suggestions.map((s) => `<button type="button" data-sug="${K.escapeHtml(s.query)}" class="sug-btn px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm font-label">${K.escapeHtml(s.label)}</button>`).join('') +
+              '</div>';
+          }
+          bDiv.innerHTML = html;
+          bDiv.querySelectorAll('.sug-btn').forEach((sb) => sb.addEventListener('click', () => sendChat(sb.getAttribute('data-sug'))));
+          chatBox.appendChild(bDiv);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 250);
+      }
+
+      document.querySelectorAll('.bot-quick-btn').forEach((b) => b.addEventListener('click', () => sendChat(b.getAttribute('data-q'))));
+      document.getElementById('bot-query-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('bot-query-input');
+        const val = inp.value;
+        inp.value = '';
+        sendChat(val);
+      });
+    })();
+  </script>
+</body>
+</html>
+
