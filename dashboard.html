@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Kost Tintin (HTML Statis)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005245',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A6B5C',
+        'light-secondary-container': '#CBE9DF',
+        'light-on-secondary-container': '#4F6A62',
+        'light-tertiary-container': '#8E4E3D',
+        'light-on-tertiary-container': '#FFD0C4',
+        'light-error': '#BA1A1A',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F7FAF7',
+        'light-surface-container-low': '#F1F4F2',
+        'light-surface-container-high': '#E6E9E6',
+        'light-on-surface': '#181C1B',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline-variant': '#BEC9C4',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; vertical-align:middle; overflow:hidden; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Login View -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <div class="flex items-center justify-center gap-3">
+        <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">home_work</span>
+        </span>
+        <div>
+          <h1 class="font-headline text-2xl font-semibold">Kost Tintin</h1>
+          <p class="text-xs font-semibold text-light-on-surface-variant">Dashboard Admin (Mode HTML / GitHub Pages)</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="p-6 sm:p-8 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
+        <div>
+          <h2 class="font-title text-lg font-semibold">Masuk ke portal pengelola</h2>
+          <p class="text-sm text-light-on-surface-variant mt-1">Perubahan tersimpan di browser ini (<code>localStorage</code>) dan langsung tampil di website.</p>
+        </div>
+        <div id="login-error" class="hidden p-3 rounded bg-light-error-container text-light-on-error-container text-sm">Email atau kata sandi salah.</div>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold">Email</label>
+          <input id="login-email" type="email" value="owner@kosttintin.local" required class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-sm">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold">Kata sandi</label>
+          <input id="login-pass" type="password" placeholder="Masukkan kata sandi" required class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-sm">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-semibold text-sm">Masuk ke dashboard</button>
+        <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-xs text-light-on-surface-variant">
+          <p class="font-semibold text-light-on-surface">Akun Demo:</p>
+          <p class="font-mono mt-1">owner@kosttintin.local / tintin2026</p>
+        </div>
+      </form>
+      <a href="index.html" class="text-center text-xs font-semibold text-light-primary hover:underline">← Kembali ke website Kost Tintin</a>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dash-view" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 h-16 bg-white border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">home_work</span></span>
+        <h1 class="font-headline text-xl font-semibold">Dashboard Admin Kost Tintin</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="px-3 py-1.5 rounded border border-light-outline-variant text-xs font-semibold hover:text-light-primary">Lihat Website</a>
+        <button id="btn-reset-data" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-xs font-semibold text-light-error hover:bg-light-error-container">Reset Default</button>
+        <button id="btn-logout" type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-xs font-semibold">Keluar</button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+      <div id="dash-flash" class="hidden p-3.5 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant text-sm"></div>
+
+      <!-- KPIs -->
+      <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></section>
+
+      <!-- Edit Kamar Standar -->
+      <form id="room-type-form" class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
+        <h2 class="font-title text-lg font-semibold">Pengaturan Kamar Standar &amp; Harga</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold">Nama Tipe Kamar</label>
+            <input id="rt-name" type="text" required class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-sm">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold">Tarif Bulanan (Rp)</label>
+            <input id="rt-price" type="number" required class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface font-mono text-sm">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-semibold">Ukuran &amp; Lantai</label>
+            <input id="rt-dim" type="text" required class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-sm">
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-semibold">Deskripsi Fasilitas</label>
+          <input id="rt-desc" type="text" required class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-sm">
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary text-sm font-semibold">Simpan perubahan</button>
+        </div>
+      </form>
+
+      <!-- Unit Status -->
+      <section class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-title text-lg font-semibold">Status Unit Kamar</h2>
+          <form id="add-unit-form" class="flex items-center gap-2">
+            <input id="new-unit-num" type="text" placeholder="No. kamar (mis. C-01)" required class="px-3 py-1.5 rounded border border-light-outline-variant text-sm font-mono w-40">
+            <button type="submit" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-xs font-semibold">Tambah</button>
+          </form>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-4 py-2.5 text-xs font-semibold">No. Kamar</th>
+                <th class="px-4 py-2.5 text-xs font-semibold">Lantai</th>
+                <th class="px-4 py-2.5 text-xs font-semibold">Status</th>
+                <th class="px-4 py-2.5 text-xs font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dash-units" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pengumuman -->
+      <section class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
+        <h2 class="font-title text-lg font-semibold">Pengumuman Resmi</h2>
+        <form id="ann-form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="ann-title" type="text" placeholder="Judul pengumuman" required class="md:col-span-2 px-3 py-2 rounded border border-light-outline-variant text-sm">
+          <select id="ann-cat" class="px-3 py-2 rounded border border-light-outline-variant text-sm">
+            <option value="umum">Info Umum</option>
+            <option value="pemeliharaan">Pemeliharaan</option>
+            <option value="darurat">Darurat</option>
+          </select>
+          <textarea id="ann-body" rows="2" placeholder="Isi pengumuman..." required class="md:col-span-3 px-3 py-2 rounded border border-light-outline-variant text-sm"></textarea>
+          <div class="md:col-span-3 flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary text-sm font-semibold">Terbitkan pengumuman</button>
+          </div>
+        </form>
+        <div id="dash-anns" class="flex flex-col gap-2"></div>
+      </section>
+
+      <!-- Survei Masuk -->
+      <section class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-3">
+        <h2 class="font-title text-lg font-semibold">Permintaan Survei Masuk</h2>
+        <div id="dash-surveys" class="divide-y divide-light-outline-variant text-sm"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/kost-data.js"></script>
+  <script>
+    (function () {
+      const K = window.KostTintin;
+      const loginView = document.getElementById('login-view');
+      const dashView = document.getElementById('dash-view');
+      const flashEl = document.getElementById('dash-flash');
+
+      function flash(msg) {
+        flashEl.textContent = msg;
+        flashEl.classList.remove('hidden');
+        setTimeout(() => flashEl.classList.add('hidden'), 3000);
+      }
+
+      function renderDash() {
+        const state = K.loadState();
+        const summary = K.getSummary(state);
+
+        document.getElementById('kpi-grid').innerHTML = `
+          <div class="p-5 rounded-lg bg-white border border-light-outline-variant"><p class="text-xs text-light-on-surface-variant">Kamar Tersedia</p><p class="font-mono text-2xl font-semibold text-light-primary mt-1">${summary.available} / ${summary.total}</p></div>
+          <div class="p-5 rounded-lg bg-white border border-light-outline-variant"><p class="text-xs text-light-on-surface-variant">Tarif Kamar Standar</p><p class="font-mono text-2xl font-semibold mt-1">${K.formatRupiah(state.roomType.monthly_price)}</p></div>
+          <div class="p-5 rounded-lg bg-white border border-light-outline-variant"><p class="text-xs text-light-on-surface-variant">Permintaan Survei</p><p class="font-mono text-2xl font-semibold mt-1">${state.surveys.length}</p></div>`;
+
+        document.getElementById('rt-name').value = state.roomType.name;
+        document.getElementById('rt-price').value = state.roomType.monthly_price;
+        document.getElementById('rt-dim').value = state.roomType.dimensions;
+        document.getElementById('rt-desc').value = state.roomType.description;
+
+        const tbody = document.getElementById('dash-units');
+        tbody.innerHTML = state.units.map((u) => `
+          <tr>
+            <td class="px-4 py-3 font-mono text-sm">${K.escapeHtml(u.room_number)}</td>
+            <td class="px-4 py-3 text-sm">${K.escapeHtml(u.floor)}</td>
+            <td class="px-4 py-3">
+              <select data-uid="${u.id}" class="status-sel px-2.5 py-1 rounded border border-light-outline-variant text-sm">
+                <option value="available" ${u.status === 'available' ? 'selected' : ''}>Tersedia</option>
+                <option value="occupied" ${u.status === 'occupied' ? 'selected' : ''}>Terisi</option>
+                <option value="maintenance" ${u.status === 'maintenance' ? 'selected' : ''}>Perbaikan</option>
+              </select>
+            </td>
+            <td class="px-4 py-3 text-right"><button data-del-uid="${u.id}" class="text-xs font-semibold text-light-error hover:underline">Hapus</button></td>
+          </tr>`).join('');
+
+        tbody.querySelectorAll('.status-sel').forEach((sel) => sel.addEventListener('change', () => {
+          const s = K.loadState();
+          const unit = s.units.find((x) => x.id === Number(sel.dataset.uid));
+          if (unit) { unit.status = sel.value; K.saveState(s); renderDash(); flash('Status kamar diperbarui.'); }
+        }));
+        tbody.querySelectorAll('[data-del-uid]').forEach((btn) => btn.addEventListener('click', () => {
+          const s = K.loadState();
+          s.units = s.units.filter((x) => x.id !== Number(btn.dataset.delUid));
+          K.saveState(s); renderDash(); flash('Unit kamar dihapus.');
+        }));
+
+        const annList = document.getElementById('dash-anns');
+        annList.innerHTML = state.announcements.map((a) => `
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-3">
+            <div><p class="font-semibold text-sm">${K.escapeHtml(a.title)}</p><p class="text-xs text-light-on-surface-variant">${K.escapeHtml(a.body)}</p></div>
+            <button data-del-ann="${a.id}" class="text-xs font-semibold text-light-error shrink-0">Hapus</button>
+          </div>`).join('');
+        annList.querySelectorAll('[data-del-ann]').forEach((btn) => btn.addEventListener('click', () => {
+          const s = K.loadState();
+          s.announcements = s.announcements.filter((x) => x.id !== Number(btn.dataset.delAnn));
+          K.saveState(s); renderDash(); flash('Pengumuman dihapus.');
+        }));
+
+        const srvList = document.getElementById('dash-surveys');
+        srvList.innerHTML = state.surveys.length
+          ? state.surveys.map((sv) => `<div class="py-3"><p class="font-semibold">${K.escapeHtml(sv.nama)} <span class="font-mono text-xs text-light-primary">(${K.escapeHtml(sv.kontak)})</span></p><p class="text-xs text-light-on-surface-variant">Tanggal: ${K.escapeHtml(sv.tanggal)} · Catatan: ${K.escapeHtml(sv.pesan || '-')}</p></div>`).join('')
+          : '<p class="py-3 text-light-on-surface-variant">Belum ada permintaan survei di browser ini.</p>';
+      }
+
+      function checkAuth() {
+        const loggedIn = sessionStorage.getItem('kost_tintin_admin') === '1';
+        loginView.classList.toggle('hidden', loggedIn);
+        dashView.classList.toggle('hidden', !loggedIn);
+        if (loggedIn) renderDash();
+      }
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('login-pass').value;
+        if ((email === 'owner@kosttintin.local' || email === 'admin@kosttintin.local') && pass === 'tintin2026') {
+          sessionStorage.setItem('kost_tintin_admin', '1');
+          checkAuth();
+        } else {
+          document.getElementById('login-error').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        sessionStorage.removeItem('kost_tintin_admin');
+        checkAuth();
+      });
+
+      document.getElementById('btn-reset-data').addEventListener('click', () => {
+        if (confirm('Reset seluruh data ke bawaan Kost Tintin?')) {
+          K.resetState(); renderDash(); flash('Data dikembalikan ke default.');
+        }
+      });
+
+      document.getElementById('room-type-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = K.loadState();
+        s.roomType.name = document.getElementById('rt-name').value.trim();
+        s.roomType.monthly_price = Number(document.getElementById('rt-price').value) || 700000;
+        s.roomType.dimensions = document.getElementById('rt-dim').value.trim();
+        s.roomType.description = document.getElementById('rt-desc').value.trim();
+        K.saveState(s); renderDash(); flash('Pengaturan kamar & harga disimpan.');
+      });
+
+      document.getElementById('add-unit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const num = document.getElementById('new-unit-num').value.trim().toUpperCase();
+        if (!num) return;
+        const s = K.loadState();
+        s.units.push({ id: Date.now(), room_number: num, floor: 'Lantai 1', status: 'available' });
+        K.saveState(s);
+        document.getElementById('new-unit-num').value = '';
+        renderDash(); flash(`Unit ${num} ditambahkan.`);
+      });
+
+      document.getElementById('ann-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = K.loadState();
+        s.announcements.unshift({
+          id: Date.now(),
+          title: document.getElementById('ann-title').value.trim(),
+          category: document.getElementById('ann-cat').value,
+          body: document.getElementById('ann-body').value.trim(),
+          created_at: K.formatDateID(new Date().toISOString(), true),
+        });
+        K.saveState(s); e.target.reset(); renderDash(); flash('Pengumuman diterbitkan.');
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>
