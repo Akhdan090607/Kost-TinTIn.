@@ -177,25 +177,50 @@ async function getAnnouncements(isTenant) {
 }
 
 async function verifyTenant(code, user) {
+  const cleanCode = String(code || '').trim().toUpperCase();
+  if (!/^[A-Z0-9-]{4,32}$/.test(cleanCode)) {
+    return 'Format kode verifikasi tidak valid. Minta kode resmi kepada Pemilik/Admin Kost TinTin.';
+  }
+
   const found = await readRows('telegram_users', {
-    select: 'id,role,is_verified,room_label,verification_code',
-    verification_code: 'eq.' + String(code).toUpperCase(),
+    select: 'id,telegram_chat_id,role,is_verified,room_label,verification_code',
+    verification_code: 'eq.' + cleanCode,
+    is_verified: 'eq.false',
     limit: '1',
   });
   if (!found || !found[0]) {
-    return 'Kode verifikasi tidak ditemukan. Periksa kembali kode atau hubungi Pemilik/Admin Kost Tintin.';
+    return 'Kode tidak ditemukan atau sudah pernah digunakan. Hubungi Pemilik/Admin Kost TinTin untuk meminta kode baru.';
   }
 
   const target = found[0];
-  await changeRows('telegram_users', { id: 'eq.' + user.id }, {
-    role: 'active_tenant',
-    is_verified: true,
-    verified_at: new Date().toISOString(),
-    room_label: target.room_label || user.room_label || null,
-  });
-  if (Number(target.id) !== Number(user.id)) {
-    await changeRows('telegram_users', { id: 'eq.' + target.id }, { is_verified: true });
+  if (target.telegram_chat_id && String(target.telegram_chat_id) !== String(user.telegram_chat_id)) {
+    return 'Kode ini sudah terhubung dengan akun Telegram lain. Hubungi Pemilik/Admin Kost TinTin.';
   }
+
+  // Konsumsi kode secara atomik: permintaan kedua tidak dapat memakai kode yang sama.
+  const consumed = await changeRows('telegram_users', {
+    id: 'eq.' + target.id,
+    verification_code: 'eq.' + cleanCode,
+    is_verified: 'eq.false',
+  }, {
+    is_verified: true,
+    verification_code: null,
+    verified_at: new Date().toISOString(),
+    role: 'active_tenant',
+  });
+  if (!consumed || !consumed.length) {
+    return 'Kode sudah digunakan. Hubungi Pemilik/Admin Kost TinTin untuk meminta kode baru.';
+  }
+
+  if (Number(target.id) !== Number(user.id)) {
+    await changeRows('telegram_users', { id: 'eq.' + user.id }, {
+      role: 'active_tenant',
+      is_verified: true,
+      verified_at: new Date().toISOString(),
+      room_label: target.room_label || user.room_label || null,
+    });
+  }
+
   return 'Verifikasi berhasil. Akun Telegram ini sekarang berstatus penghuni aktif terverifikasi. Informasi khusus penghuni dapat diakses melalui bot.';
 }
 
