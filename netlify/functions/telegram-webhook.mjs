@@ -2,7 +2,10 @@ import { timingSafeEqual } from 'node:crypto';
 
 const env = process.env;
 const SUPABASE_URL = (env.SUPABASE_URL || '').replace(/\/$/, '');
-const SUPABASE_KEY = env.SUPABASE_SERVICE_ROLE_KEY || '';
+// Prefer the current Supabase Secret API key. The legacy service_role key remains supported.
+const SUPABASE_SECRET_KEY = env.SUPABASE_SECRET_KEY || '';
+const SUPABASE_LEGACY_SERVICE_ROLE_KEY = env.SUPABASE_SERVICE_ROLE_KEY || '';
+const SUPABASE_KEY = SUPABASE_SECRET_KEY || SUPABASE_LEGACY_SERVICE_ROLE_KEY;
 const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN || '';
 const WEBHOOK_SECRET = env.TELEGRAM_WEBHOOK_SECRET || '';
 
@@ -25,9 +28,13 @@ async function db(table, { method = 'GET', filters = {}, body, prefer } = {}) {
   const url = SUPABASE_URL + '/rest/v1/' + table + (query.size ? '?' + query.toString() : '');
   const headers = {
     apikey: SUPABASE_KEY,
-    authorization: 'Bearer ' + SUPABASE_KEY,
     accept: 'application/json',
   };
+  // Current sb_secret_ keys are opaque API keys, not JWTs: send them only as apikey.
+  // Legacy service_role keys are JWTs and also need the Authorization Bearer header.
+  if (!SUPABASE_SECRET_KEY && SUPABASE_LEGACY_SERVICE_ROLE_KEY) {
+    headers.authorization = 'Bearer ' + SUPABASE_LEGACY_SERVICE_ROLE_KEY;
+  }
   if (body !== undefined) headers['content-type'] = 'application/json';
   if (prefer) headers.prefer = prefer;
 
