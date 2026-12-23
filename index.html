@@ -1,1609 +1,640 @@
 
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#005245">
-  <meta name="description" content="Informasi resmi Kost TinTin. Cek kamar, harga, fasilitas, lokasi, dan hubungi asisten melalui Telegram.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Kost Tintin — Informasi Resmi, Ketersediaan Kamar &amp; Asisten</title>
+<title>Kost TinTin | Pusat Informasi Resmi</title>
+<meta name="description" content="Pusat informasi Kost TinTin, fasilitas, kamar, lokasi, kontak dan tata tertib penghuni.">
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+:root {
+    --bg: #14221f;
+    --dark: #101513;
+    --card: #111916;
+    --green: #006b57;
+    --light-green: #8bd5bc;
+    --text: #ffffff;
+    --muted: #b9c8c1;
+    --border: #53645c;
+}
 
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'light-primary': '#005245',
-            'light-on-primary': '#FFFFFF',
-            'light-primary-container': '#1A6B5C',
-            'light-secondary': '#49645C',
-            'light-secondary-container': '#CBE9DF',
-            'light-on-secondary-container': '#4F6A62',
-            'light-tertiary': '#713728',
-            'light-tertiary-container': '#8E4E3D',
-            'light-on-tertiary-container': '#FFD0C4',
-            'light-surface': '#F7FAF7',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F1F4F2',
-            'light-surface-container-high': '#E6E9E6',
-            'light-on-surface': '#181C1B',
-            'light-surface-variant': '#DAE5E0',
-            'light-on-surface-variant': '#3F4946',
-            'light-outline-variant': '#BEC9C4'
-          },
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #102421, #29231f);
+    color: var(--text);
+    line-height: 1.7;
+}
 
-          borderRadius: {
-            'sm': '4px',
-            'DEFAULT': '8px',
-            'md': '12px',
-            'lg': '16px',
-            'full': '9999px'
-          },
+a {
+    color: inherit;
+}
 
-          fontFamily: {
-            'display': ['"Wix Madefor Display"', 'sans-serif'],
-            'headline': ['"Wix Madefor Display"', 'sans-serif'],
-            'title': ['"Radio Canada Big"', 'sans-serif'],
-            'body': ['"Radio Canada Big"', 'sans-serif'],
-            'label': ['"Radio Canada Big"', 'sans-serif'],
-            'mono': ['"Source Code Pro"', 'monospace']
-          },
+/* HEADER */
 
-          fontSize: {
-            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
-            'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
-            'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
-            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
-            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
-            'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
-            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }]
-          }
-        }
-      }
-    };
-  </script>
+header {
+    background: rgba(13, 19, 17, 0.97);
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  >
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-    rel="stylesheet"
-  >
+.logo small {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: normal;
+}
 
-  <style>
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--light-green);
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 8%;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 25px;
+    max-width: 720px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00866c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #81968b;
+}
+
+.btn-outline:hover {
+    background: #203b32;
+}
+
+/* FOTO UTAMA */
+
+.hero-image {
+    margin-top: 35px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #111;
+}
+
+/* SECTION */
+
+section {
+    padding: 65px 8%;
+    border-top: 1px solid rgba(130, 155, 143, 0.35);
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* CARD */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--light-green);
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    color: var(--light-green);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #d2ddd7;
+    overflow-wrap: anywhere;
+}
+
+/* GALERI FOTO */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #222;
+}
+
+.gallery-card h3 {
+    padding: 15px 17px 3px;
+    font-size: 18px;
+}
+
+.gallery-card p {
+    padding: 0 17px 17px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MAP */
+
+.map {
+    width: 100%;
+    height: 350px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+/* TATA TERTIB */
+
+.rules {
+    list-style: none;
+}
+
+.rules li {
+    padding: 15px 5px;
+    border-bottom: 1px solid #46554e;
+    color: #e1e9e4;
+}
+
+.rules li::before {
+    content: "✓";
+    color: #75d5ad;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* INFORMASI TAMBAHAN */
+
+.notice {
+    background: #20382f;
+    border-left: 4px solid var(--light-green);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #d5e5dc;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101513;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+}
+
+footer strong {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 15px 5%;
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .modern-kost-bg {
-      background-color: #EEF2F5;
-
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(0, 82, 69, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(194, 94, 62, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 75% 75%, rgba(56, 139, 125, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 20% 85%, rgba(217, 155, 102, 0.14) 0%, transparent 45%);
-
-      background-attachment: fixed;
+    nav {
+        width: 100%;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 5px;
     }
 
-    /* Tombol Telegram di header */
-    .telegram-header-btn {
-      background-color: #229ED9;
-      color: #FFFFFF;
-      transition: all 0.2s ease;
-    }
-
-    .telegram-header-btn:hover {
-      background-color: #168ac0;
-      color: #FFFFFF;
-      transform: translateY(-1px);
-    }
-
-    /* Tombol Telegram mengambang */
-    .telegram-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 50;
-
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-
-      padding: 12px 17px;
-      border-radius: 9999px;
-
-      background: #229ED9;
-      color: #FFFFFF;
-
-      font: 600 14px/1.2 "Radio Canada Big", sans-serif;
-      text-decoration: none;
-
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.20);
-
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .telegram-float:hover {
-      color: #FFFFFF;
-      background: #168ac0;
-      transform: translateY(-2px);
-    }
-
-    .telegram-float svg {
-      width: 21px;
-      height: 21px;
-      flex: 0 0 auto;
-    }
-
-    @media (max-width: 640px) {
-      .telegram-float {
-        right: 14px;
-        bottom: 14px;
-        padding: 12px 14px;
+    nav a {
+        white-space: nowrap;
         font-size: 13px;
-      }
     }
-  </style>
+
+    .hero {
+        padding: 48px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 45px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .map {
+        height: 280px;
+    }
+
+    .gallery-card img {
+        height: 210px;
+    }
+}
+</style>
 </head>
 
-<body class="modern-kost-bg text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+<body>
 
-  <!-- ===================================== -->
-  <!-- HEADER -->
-  <!-- ===================================== -->
+<!-- HEADER -->
+<header>
 
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-light-outline-variant">
-
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-
-      <!-- LOGO -->
-      <a href="#beranda" class="flex items-center gap-2.5 rounded">
-
-        <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]">home_work</span>
-        </span>
-
-        <div class="flex flex-col">
-          <span class="font-title text-title-md text-light-on-surface leading-tight">
-            Kost Tintin
-          </span>
-
-          <span class="font-label text-label-sm text-light-on-surface-variant">
-            Pusat Informasi Resmi
-          </span>
-        </div>
-
-      </a>
-
-
-      <!-- NAVIGASI DESKTOP -->
-      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-8">
-
-        <a href="kamar-fasilitas.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-          Kamar &amp; Harga
-        </a>
-
-        <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-          Fasilitas
-        </a>
-
-        <a href="#pengumuman" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-          Pengumuman
-        </a>
-
-        <a href="#aturan" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-          Tata Tertib
-        </a>
-
-        <a href="hubungi-kami.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-          Lokasi
-        </a>
-
-      </nav>
-
-
-      <!-- TOMBOL HEADER -->
-      <div class="flex items-center gap-2 sm:gap-3">
-
-        <!-- TANYA ASISTEN -->
-        <a
-          href="#asisten-telegram"
-          class="inline-flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors"
-        >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
-            smart_toy
-          </span>
-
-          <span class="text-label-lg">
-            Tanya Asisten
-          </span>
-        </a>
-
-
-        <!-- TELEGRAM ASLI -->
-        <a
-          href="https://t.me/TintintKostBot"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="telegram-header-btn hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded"
-          aria-label="Buka Telegram Kost TinTin"
-        >
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
-            send
-          </span>
-
-          <span class="text-label-lg">
-            Telegram
-          </span>
-        </a>
-
-
-        <!-- MENU MOBILE -->
-        <button
-          id="mobile-nav-toggle"
-          type="button"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-white text-light-on-surface"
-        >
-          <span class="material-symbols-outlined text-[22px]">
-            menu
-          </span>
-        </button>
-
-      </div>
-
+    <div class="logo">
+        Kost TinTin
+        <small>Pusat Informasi Resmi</small>
     </div>
 
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#lokasi">Lokasi & Kontak</a>
+        <a href="#aturan">Tata Tertib</a>
+    </nav>
 
-    <!-- MENU MOBILE -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-light-outline-variant bg-white">
+</header>
 
-      <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+<!-- BERANDA -->
+<main>
 
-        <a href="index.html" class="font-label text-label-lg py-1.5 text-light-primary">
-          Beranda
-        </a>
+<div class="hero" id="beranda">
 
-        <a href="kamar-fasilitas.html" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">
-          Kamar &amp; Harga
-        </a>
+    <div class="hero-content">
 
-        <a href="#fasilitas" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">
-          Fasilitas
-        </a>
-
-        <a href="#pengumuman" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">
-          Pengumuman
-        </a>
-
-        <a href="#aturan" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">
-          Tata Tertib
-        </a>
-
-        <a href="hubungi-kami.html" class="font-label text-label-lg py-1.5 text-light-on-surface-variant">
-          Lokasi &amp; Hubungi Kami
-        </a>
-
-        <a href="dashboard.html" class="font-label text-label-sm py-2 border-t border-light-outline-variant text-light-primary">
-          Dashboard Admin Kost
-        </a>
-
-        <a
-          href="https://t.me/TintintKostBot"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 font-label text-label-lg py-2 text-sky-600"
-        >
-          <span class="material-symbols-outlined text-[20px]">send</span>
-          Chat Telegram Kost TinTin
-        </a>
-
-      </nav>
-
-    </div>
-  </header>
-
-
-  <main class="flex-1">
-
-
-    <!-- ===================================== -->
-    <!-- HERO -->
-    <!-- ===================================== -->
-
-    <section id="beranda" class="border-b border-light-outline-variant/70 bg-gradient-to-br from-white/50 via-amber-50/40 to-teal-50/50 backdrop-blur-[2px]">
-
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-        <div class="lg:col-span-6 flex flex-col items-start gap-6">
-
-          <span role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-
-            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
-
-            <span id="hero-badge" class="text-label-sm tabular-nums">
-              Informasi Kost TinTin
-            </span>
-
-          </span>
-
-
-          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+        <h1>
             Hunian nyaman dengan informasi kost yang selalu jelas.
-          </h1>
+        </h1>
 
+        <p>
+            Cek informasi kamar, tarif resmi, fasilitas,
+            Wi-Fi dan air, hingga pengumuman terbaru
+            Kost TinTin dalam satu sumber informasi.
+        </p>
 
-          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-            Cek informasi kamar, tarif resmi, fasilitas Wi-Fi dan air, hingga pengumuman terbaru Kost TinTin dalam satu sumber informasi.
-          </p>
+        <a href="#galeri" class="btn">
+            Lihat Informasi Kamar
+        </a>
 
+        <a href="#lokasi" class="btn btn-outline">
+            Hubungi Pengelola
+        </a>
 
-          <div class="flex flex-wrap items-center gap-4">
+    </div>
 
-            <a href="#kamar" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
-              <span class="text-label-lg">Lihat kamar tersedia</span>
-            </a>
+    <div class="hero-image">
 
-            <a href="#asisten-telegram" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant transition-colors">
-              <span class="text-label-lg">Buka Asisten</span>
-            </a>
+        <img
+            src="images/images/kost-tintin-hero.jpg"
+            alt="Foto bangunan dan halaman Kost TinTin">
 
-          </div>
+    </div>
 
-        </div>
+</div>
 
+<!-- GALERI -->
+<section id="galeri">
 
-        <div class="lg:col-span-6">
+    <div class="section-heading">
 
-          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-white shadow-sm">
+        <h2>Galeri Kamar & Fasilitas</h2>
 
-            <img
-              id="hero-img"
-              src="assets/images/kost-tintin-hero.jpg"
-              onerror="this.onerror=null;this.src='assets/images/room-ac.svg';"
-              alt="Foto bangunan dan halaman Kost Tintin"
-              class="w-full h-80 lg:h-96 object-cover"
-            >
+        <p>
+            Kenali beberapa fasilitas dan pilihan kamar
+            yang tersedia di Kost TinTin.
+        </p>
 
-          </div>
+    </div>
 
-        </div>
+    <div class="gallery">
 
-      </div>
-
-    </section>
-
-
-
-    <!-- ===================================== -->
-    <!-- KETERSEDIAAN KAMAR -->
-    <!-- ===================================== -->
-
-    <section id="kamar" class="py-12 lg:py-16 bg-white/45 backdrop-blur-[2px] border-b border-light-outline-variant/70">
-
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-
-          <div class="flex flex-col gap-2">
-
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-              Ketersediaan kamar &amp; tarif resmi
-            </h2>
-
-            <p class="text-body-md text-light-on-surface-variant max-w-prose">
-              Data kamar ditampilkan dari data website. Hubungi pengelola untuk memastikan ketersediaan terbaru.
-            </p>
-
-          </div>
-
-
-          <div id="filter-group" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter status kamar">
-
-            <button type="button" data-filter="all" class="room-filter-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors">
-              Semua unit
-            </button>
-
-            <button type="button" data-filter="available" class="room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors">
-              Tersedia
-            </button>
-
-            <button type="button" data-filter="occupied" class="room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors">
-              Terisi
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <div id="room-type-card"></div>
-
-
-        <div class="w-full overflow-x-auto">
-
-          <div class="w-full rounded-md bg-white border border-light-outline-variant overflow-hidden">
-
-            <table class="w-full text-left border-collapse">
-
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
-
-                <tr>
-                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">No. Kamar</th>
-                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Tipe Kamar</th>
-                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Tarif Bulanan</th>
-                  <th class="px-5 py-3.5 text-label-sm text-light-on-surface-variant">Status</th>
-                </tr>
-
-              </thead>
-
-              <tbody id="room-table-body" class="divide-y divide-light-outline-variant"></tbody>
-
-            </table>
-
-          </div>
-
-        </div>
-
-
-        <div class="flex flex-wrap items-center justify-between gap-4">
-
-          <span id="last-updated-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
-
-          <a href="kamar-fasilitas.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
-
-            <span>Lihat detail kamar &amp; fasilitas lengkap</span>
-
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">
-              arrow_forward
-            </span>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ===================================== -->
-    <!-- FASILITAS -->
-    <!-- ===================================== -->
-
-    <section id="fasilitas" class="py-12 lg:py-16 bg-transparent border-b border-light-outline-variant/70">
-
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-        <div class="lg:col-span-5">
-
-          <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-white">
+        <div class="gallery-card">
 
             <img
-              src="assets/images/facility-kitchen.svg"
-              alt="Dapur bersama dan area santai Kost Tintin"
-              class="w-full h-80 object-cover"
-            >
+                src="images/images/room-ac.svg"
+                alt="Kamar kost dengan fasilitas AC"
+                loading="lazy">
 
-          </div>
+            <h3>Kamar AC</h3>
 
-        </div>
-
-
-        <div class="lg:col-span-7 flex flex-col gap-6">
-
-          <div class="flex flex-col gap-2">
-
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-              Fasilitas &amp; kondisi lingkungan
-            </h2>
-
-            <p class="text-body-md text-light-on-surface-variant max-w-prose">
-              Informasi fasilitas Kost TinTin untuk membantu calon penghuni mengenal lingkungan kost.
+            <p>
+                Informasi kamar dengan fasilitas pendingin ruangan.
             </p>
 
-          </div>
-
-          <div id="facility-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-
         </div>
 
-      </div>
+        <div class="gallery-card">
 
-    </section>
+            <img
+                src="images/room-kipas.svg"
+                alt="Kamar kost dengan kipas angin"
+                loading="lazy">
 
+            <h3>Kamar Kipas</h3>
 
-
-    <!-- ===================================== -->
-    <!-- PENGUMUMAN DAN CHATBOT -->
-    <!-- ===================================== -->
-
-    <section id="pengumuman" class="py-12 lg:py-16 bg-white/45 backdrop-blur-[2px] border-b border-light-outline-variant/70">
-
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-
-        <!-- PENGUMUMAN -->
-        <div class="lg:col-span-7 flex flex-col gap-6">
-
-          <div class="flex flex-col gap-2">
-
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-              Arsip pengumuman resmi
-            </h2>
-
-            <p class="text-body-md text-light-on-surface-variant">
-              Setiap pengumuman dari pemilik tersimpan agar mudah dibaca kembali kapan saja.
+            <p>
+                Informasi kamar dengan fasilitas kipas angin.
             </p>
 
-          </div>
-
-          <div id="announcement-list" class="flex flex-col gap-4"></div>
-
         </div>
 
+        <div class="gallery-card">
 
+            <img
+                src="images/facility-kitchen.svg"
+                alt="Fasilitas dapur kost"
+                loading="lazy">
 
-        <!-- CHATBOT WEBSITE -->
-        <div id="asisten-telegram" class="lg:col-span-5">
+            <h3>Fasilitas Dapur</h3>
 
-          <div class="p-6 rounded-lg bg-white border border-light-outline-variant flex flex-col gap-4">
-
-
-            <!-- HEADER CHATBOT -->
-            <div class="flex items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
-
-              <div class="flex items-center gap-3">
-
-                <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-[20px]">
-                    smart_toy
-                  </span>
-                </span>
-
-                <div>
-
-                  <h3 class="font-title text-title-md text-light-on-surface">
-                    Tintint Kost Assistant
-                  </h3>
-
-                  <div class="flex flex-wrap items-center gap-2 mt-1">
-
-                    <p class="font-mono text-mono-sm text-light-primary">
-                      Asisten website · Cloudflare
-                    </p>
-
-                    <span class="text-light-outline-variant">•</span>
-
-                    <a
-                      href="https://t.me/TintintKostBot"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-label-sm text-sky-600 hover:underline"
-                    >
-                      <span class="material-symbols-outlined text-[15px]">
-                        send
-                      </span>
-                      Buka Telegram
-                    </a>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-
-              <span id="bot-access-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant text-label-sm">
-                Online
-              </span>
-
-            </div>
-
-
-
-            <!-- AREA PERCAKAPAN -->
-            <div
-              id="bot-chat-box"
-              aria-live="polite"
-              aria-label="Percakapan dengan asisten Kost TinTin"
-              class="flex flex-col gap-3 min-h-[210px] max-h-[320px] overflow-y-auto p-4 rounded bg-light-surface-container-low border border-light-outline-variant"
-            >
-
-              <div class="self-start max-w-[88%] p-3 rounded-md bg-white border border-light-outline-variant">
-
-                <p class="text-body-md text-light-on-surface">
-                  Halo! Saya Tintint Kost Assistant. Silakan tanyakan harga, kamar, fasilitas, aturan, atau lokasi Kost TinTin.
-                </p>
-
-              </div>
-
-            </div>
-
-
-
-            <!-- PERTANYAAN CEPAT -->
-            <div class="flex flex-wrap gap-2">
-
-              <button type="button" data-q="/kamar" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">
-                Info kamar
-              </button>
-
-              <button type="button" data-q="/fasilitas" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">
-                Info fasilitas
-              </button>
-
-              <button type="button" data-q="/aturan" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">
-                Aturan kost
-              </button>
-
-              <button type="button" data-q="/harga" class="bot-quick-btn px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant text-label-sm font-label">
-                Harga kamar
-              </button>
-
-            </div>
-
-
-
-            <!-- FORM PERTANYAAN -->
-            <form id="bot-query-form" class="flex items-center gap-2 pt-1">
-
-              <label for="bot-query-input" class="sr-only">
-                Tulis pertanyaan
-              </label>
-
-              <input
-                id="bot-query-input"
-                type="text"
-                maxlength="2000"
-                autocomplete="off"
-                placeholder="Tanya harga, fasilitas, atau lokasi..."
-                class="flex-1 min-w-0 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-body-md focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
-              >
-
-              <button
-                id="bot-query-submit"
-                type="submit"
-                aria-label="Kirim pertanyaan"
-                class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <span class="material-symbols-outlined text-[18px]">
-                  send
-                </span>
-              </button>
-
-            </form>
-
-
-            <p id="chat-status" class="text-xs text-light-on-surface-variant" role="status">
-              Jawaban dikirim melalui layanan Cloudflare Kost TinTin.
+            <p>
+                Informasi fasilitas dapur yang tersedia
+                bagi penghuni kost.
             </p>
 
-          </div>
-
         </div>
 
-      </div>
+    </div>
 
-    </section>
+    <div class="notice">
+        Foto dan keterangan fasilitas ditampilkan sebagai
+        informasi awal. Ketersediaan kamar dan fasilitas
+        perlu dikonfirmasi langsung kepada pengelola.
+    </div>
 
+</section>
 
+<!-- LOKASI DAN KONTAK -->
+<section id="lokasi">
 
-    <!-- ===================================== -->
-    <!-- TATA TERTIB DAN LOKASI -->
-    <!-- ===================================== -->
+    <div class="section-heading">
 
-    <section id="aturan" class="py-12 lg:py-16 bg-transparent">
+        <h2>Lokasi & Kontak Resmi</h2>
 
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <p>
+            Informasi alamat dan pengelola Kost TinTin.
+        </p>
 
+    </div>
 
-        <!-- TATA TERTIB -->
-        <div class="lg:col-span-6 p-6 rounded-md bg-white border border-light-outline-variant flex flex-col gap-4">
+    <div class="grid">
 
-          <div class="flex items-center justify-between gap-3">
+        <div class="card">
 
-            <h2 class="font-headline text-headline-md text-light-on-surface">
-              Tata tertib umum
-            </h2>
+            <h3>📍 Alamat Kost</h3>
 
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-label-sm">
-              Ringkasan Publik
-            </span>
-
-          </div>
-
-          <ul id="rules-list" class="flex flex-col gap-3 text-body-md text-light-on-surface-variant"></ul>
-
-        </div>
-
-
-
-        <!-- LOKASI DAN KONTAK -->
-        <div id="lokasi" class="lg:col-span-6 p-6 rounded-md bg-white border border-light-outline-variant flex flex-col justify-between gap-4">
-
-          <div class="flex flex-col gap-3">
-
-            <h2 class="font-headline text-headline-md text-light-on-surface">
-              Lokasi &amp; kontak resmi
-            </h2>
-
-            <p id="address-text" class="text-body-md text-light-on-surface-variant"></p>
-
-
-            <div class="flex flex-col gap-2 pt-2">
-
-              <div class="flex items-center gap-2.5">
-
-                <span class="material-symbols-outlined text-light-primary text-[18px]">
-                  call
-                </span>
-
-                <span id="phone-text" class="font-mono text-mono-md text-light-on-surface tabular-nums"></span>
-
-              </div>
-
-
-              <div class="flex items-center gap-2.5">
-
-                <span class="material-symbols-outlined text-light-primary text-[18px]">
-                  schedule
-                </span>
-
-                <span id="hours-text" class="text-body-md text-light-on-surface-variant"></span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-
-          <div class="flex flex-wrap gap-3 pt-2">
-
-            <a href="hubungi-kami.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant hover:bg-light-surface-variant text-label-lg font-label">
-
-              <span class="material-symbols-outlined text-[18px]">
-                calendar_month
-              </span>
-
-              <span>Jadwalkan survei kamar</span>
-
-            </a>
-
+            <p>
+                Jl. Palagan Tentara Pelajar,
+                Gondong, Donoharjo,
+                Kecamatan Ngaglik,
+                Kabupaten Sleman,
+                Daerah Istimewa Yogyakarta.
+            </p>
 
             <a
-              id="wa-direct-btn"
-              href="https://wa.me/6281391729208"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-lg font-label"
-            >
-
-              <span class="material-symbols-outlined text-[18px]">
-                chat
-              </span>
-
-              <span>Chat WhatsApp</span>
-
+                href="https://www.google.com/maps/search/?api=1&query=Kost+TinTin+Gondong+Donoharjo+Sleman"
+                target="_blank"
+                rel="noopener"
+                class="btn">
+                Buka Google Maps
             </a>
-
-          </div>
 
         </div>
 
-      </div>
+        <div class="card">
 
-    </section>
+            <h3>📞 Kontak Pengelola</h3>
 
-  </main>
+            <p>
+                Nama Pengelola: Ibu Trinarsi
+            </p>
 
+            <p>
+                Kontak WhatsApp:
+                Dapat dikonfirmasi langsung kepada pengelola.
+            </p>
 
+            <p style="margin-top:10px;color:#8bd5bc;">
+                Silakan hubungi pengelola untuk informasi
+                kamar, fasilitas, dan pendaftaran.
+            </p>
 
-  <!-- ===================================== -->
-  <!-- FOOTER -->
-  <!-- ===================================== -->
+        </div>
 
-  <footer class="bg-white/90 border-t border-light-outline-variant">
+        <div class="card">
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <h3>🕒 Jam Layanan</h3>
 
-      <p class="text-body-md text-light-on-surface-variant">
-        © 2026 Kost Tintin · Dikelola bersama Tintint Kost Assistant
-      </p>
+            <p>
+                Informasi jam pelayanan dapat ditanyakan
+                langsung kepada pengelola Kost TinTin.
+            </p>
 
-
-      <div class="flex flex-wrap items-center justify-center gap-6">
-
-        <a href="kamar-fasilitas.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
-          Ketersediaan Kamar
-        </a>
-
-        <a href="#pengumuman" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
-          Pengumuman
-        </a>
-
-        <a href="hubungi-kami.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
-          Hubungi Kami
-        </a>
-
-        <a href="dashboard.html" class="font-label text-label-sm text-light-primary hover:underline">
-          Dashboard Admin
-        </a>
-
-      </div>
+        </div>
 
     </div>
 
-  </footer>
+    <div style="margin-top:35px;">
 
+        <h3>Peta Lokasi Kost TinTin</h3>
 
+        <p style="color:#b9c8c1;">
+            Lihat petunjuk lokasi melalui peta berikut.
+        </p>
 
-  <!-- ===================================== -->
-  <!-- TOMBOL TELEGRAM MENGAMBANG -->
-  <!-- ===================================== -->
+        <iframe
+            class="map"
+            src="https://maps.google.com/maps?q=Jl.%20Palagan%20Tentara%20Pelajar%2C%20Donoharjo%2C%20Ngaglik%2C%20Sleman%2C%20Yogyakarta&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
 
-  <a
-    href="https://t.me/TintintKostBot"
-    class="telegram-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Buka Telegram Kost TinTin"
-  >
+    </div>
 
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M21.8 3.3a1.5 1.5 0 0 0-1.6-.2L2.9 9.8c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.1c.4 1.1 1.8 1.3 2.5.4l2.5-3 4.4 3.2c.9.6 2.1.1 2.3-1L23 4.9a1.5 1.5 0 0 0-1.2-1.6ZM9 13.3l8.6-6.1-6.9 7.6-.4 3.3-1.3-4.1L5.3 12l3.7 1.3Z"/>
-    </svg>
+</section>
 
-    <span>Chat Telegram</span>
+<!-- TATA TERTIB -->
+<section id="aturan">
 
-  </a>
+    <div class="section-heading">
 
+        <h2>Tata Tertib Umum</h2>
 
+        <p>
+            Pedoman untuk menjaga kenyamanan dan ketertiban
+            lingkungan Kost TinTin.
+        </p>
 
-  <!-- ===================================== -->
-  <!-- DATA WEBSITE -->
-  <!-- ===================================== -->
+    </div>
 
-  <script src="assets/js/kost-data.js"></script>
+    <div class="card">
 
+        <ul class="rules">
 
+            <li>
+                Menjaga kebersihan kamar dan lingkungan kost.
+            </li>
 
-  <!-- ===================================== -->
-  <!-- JAVASCRIPT WEBSITE DAN CHATBOT -->
-  <!-- ===================================== -->
+            <li>
+                Menjaga ketenangan dan tidak membuat keributan.
+            </li>
 
-  <script>
-    (function () {
+            <li>
+                Menjaga fasilitas kost yang telah disediakan.
+            </li>
 
-      'use strict';
+            <li>
+                Menggunakan air dan listrik secara bijak.
+            </li>
 
+            <li>
+                Menjaga keamanan barang pribadi masing-masing.
+            </li>
 
-      // =====================================
-      // KONFIGURASI CLOUDFLARE
-      // =====================================
+            <li>
+                Mematuhi ketentuan pembayaran kost.
+            </li>
 
-      const CHAT_API_URL =
-        'https://kosttintin.025241461074.workers.dev/chat';
+            <li>
+                Melaporkan kerusakan fasilitas kepada pengelola.
+            </li>
 
+        </ul>
 
+        <div class="notice">
+            Catatan: Daftar di atas merupakan contoh tata tertib
+            umum dan perlu disesuaikan dengan peraturan asli
+            yang ditetapkan oleh pemilik Kost TinTin.
+        </div>
 
-      // =====================================
-      // NAVIGASI MOBILE
-      // =====================================
+    </div>
 
-      const toggle =
-        document.getElementById('mobile-nav-toggle');
+</section>
 
-      const drawer =
-        document.getElementById('mobile-nav-drawer');
+</main>
 
-      if (toggle && drawer) {
+<!-- FOOTER -->
+<footer>
 
-        toggle.addEventListener('click', () => {
+    <p>
+        <strong>Kost TinTin</strong>
+    </p>
 
-          const isOpening =
-            drawer.classList.contains('hidden');
+    <p>
+        Pusat Informasi Resmi Kost TinTin
+    </p>
 
-          drawer.classList.toggle('hidden');
+    <p style="margin-top:12px;font-size:13px;">
+        © 2026 Kost TinTin. Seluruh informasi ditampilkan
+        untuk membantu kebutuhan calon penghuni dan penghuni kost.
+    </p>
 
-          toggle.setAttribute(
-            'aria-expanded',
-            String(isOpening)
-          );
-
-        });
-
-      }
-
-
-
-      // =====================================
-      // MEMUAT DATA WEBSITE
-      // =====================================
-
-      const K = window.KostTintin;
-
-      if (K && typeof K.loadState === 'function') {
-
-        try {
-
-          const state = K.loadState();
-          const summary = K.getSummary(state);
-          const rt = state.roomType;
-
-
-          // HERO DAN KONTAK
-
-          const heroBadge =
-            document.getElementById('hero-badge');
-
-          const updatedLabel =
-            document.getElementById('last-updated-label');
-
-          const addressText =
-            document.getElementById('address-text');
-
-          const phoneText =
-            document.getElementById('phone-text');
-
-          const hoursText =
-            document.getElementById('hours-text');
-
-          const waButton =
-            document.getElementById('wa-direct-btn');
-
-
-          if (heroBadge) {
-            heroBadge.textContent =
-              `${summary.available} kamar tersedia · Update ${K.formatDateID(state.settings.last_updated, false)}`;
-          }
-
-          if (updatedLabel) {
-            updatedLabel.textContent =
-              `Terakhir diperbarui: ${K.formatDateID(state.settings.last_updated, true)}`;
-          }
-
-          if (addressText) {
-            addressText.textContent =
-              state.settings.official_address;
-          }
-
-          if (phoneText) {
-            phoneText.textContent =
-              state.settings.official_phone_label;
-          }
-
-          if (hoursText) {
-            hoursText.textContent =
-              `Jadwal survei kamar: ${state.settings.survey_hours_compact}`;
-          }
-
-          if (waButton) {
-            waButton.href =
-              `https://wa.me/${state.settings.official_phone_wa}?text=${encodeURIComponent('Halo Ibu Trinari, saya ingin menanyakan ketersediaan kamar di Kost Tintin.')}`;
-          }
-
-
-
-          // =====================================
-          // KARTU RINGKASAN KAMAR
-          // =====================================
-
-          const availBadge = summary.available > 0
-
-            ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span>
-                <span class="text-label-sm tabular-nums">${summary.available} Tersedia</span>
-              </span>`
-
-            : `<span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant shrink-0">
-                <span class="text-label-sm">Penuh</span>
-              </span>`;
-
-
-          const roomTypeCard =
-            document.getElementById('room-type-card');
-
-
-          if (roomTypeCard) {
-
-            roomTypeCard.innerHTML = `
-              <article class="p-6 rounded-md bg-white border border-light-outline-variant flex flex-col gap-4">
-
-                <header class="flex items-start justify-between gap-4">
-
-                  <div>
-                    <h3 class="font-title text-title-lg text-light-on-surface">
-                      ${K.escapeHtml(rt.name)}
-                    </h3>
-
-                    <p class="font-label text-label-sm text-light-on-surface-variant mt-1">
-                      ${K.escapeHtml(rt.dimensions)} · ${K.escapeHtml(rt.floors_info)}
-                    </p>
-                  </div>
-
-                  ${availBadge}
-
-                </header>
-
-                <p class="font-mono text-headline-md text-light-primary tabular-nums">
-                  ${K.formatRupiah(rt.monthly_price)}
-                  <span class="text-body-md text-light-on-surface-variant font-body">/bln</span>
-                </p>
-
-                <p class="text-body-md text-light-on-surface-variant">
-                  ${K.escapeHtml(rt.description)}
-                </p>
-
-                <div class="flex flex-wrap gap-2 pt-1">
-
-                  ${rt.facilities.map((facility) => `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface">
-
-                      <span class="material-symbols-outlined text-light-primary text-[16px]">
-                        ${K.escapeHtml(facility.icon)}
-                      </span>
-
-                      ${K.escapeHtml(facility.label)}
-
-                    </span>
-                  `).join('')}
-
-                </div>
-
-              </article>
-            `;
-
-          }
-
-
-
-          // =====================================
-          // FILTER JUMLAH KAMAR
-          // =====================================
-
-          const filterBtns =
-            document.querySelectorAll('.room-filter-btn');
-
-          if (filterBtns.length >= 3) {
-
-            filterBtns[0].textContent =
-              `Semua unit (${summary.total})`;
-
-            filterBtns[1].textContent =
-              `Tersedia (${summary.available})`;
-
-            filterBtns[2].textContent =
-              `Terisi (${summary.occupied})`;
-
-          }
-
-
-
-          // =====================================
-          // MENAMPILKAN DAFTAR KAMAR
-          // =====================================
-
-          function renderRooms(filter) {
-
-            const tbody =
-              document.getElementById('room-table-body');
-
-            if (!tbody) return;
-
-            const rows = state.units.filter((unit) =>
-              filter === 'all' || unit.status === filter
-            );
-
-
-            tbody.innerHTML = rows.map((unit) => `
-
-              <tr class="hover:bg-light-surface-container-low transition-colors">
-
-                <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                  ${K.escapeHtml(unit.room_number)}
-                </td>
-
-                <td class="px-5 py-4 text-body-md text-light-on-surface">
-                  ${K.escapeHtml(rt.name)} · ${K.escapeHtml(unit.floor)}
-                </td>
-
-                <td class="px-5 py-4 font-mono text-mono-md ${unit.status === 'available' ? 'text-light-on-surface' : 'text-light-on-surface-variant'} tabular-nums">
-                  ${K.formatRupiah(rt.monthly_price)}/bln
-                </td>
-
-                <td class="px-5 py-4">
-                  ${K.statusBadgeHtml(unit.status)}
-                </td>
-
-              </tr>
-
-            `).join('');
-
-          }
-
-
-          renderRooms('all');
-
-
-
-          // =====================================
-          // EVENT FILTER KAMAR
-          // =====================================
-
-          document.querySelectorAll('.room-filter-btn').forEach((button) => {
-
-            button.addEventListener('click', () => {
-
-              document.querySelectorAll('.room-filter-btn').forEach((item) => {
-
-                item.className =
-                  'room-filter-btn px-4 py-1.5 rounded-full bg-white text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary text-label-sm font-label transition-colors';
-
-              });
-
-
-              button.className =
-                'room-filter-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors';
-
-
-              renderRooms(
-                button.getAttribute('data-filter')
-              );
-
-            });
-
-          });
-
-
-
-          // =====================================
-          // FASILITAS
-          // =====================================
-
-          const facilityGrid =
-            document.getElementById('facility-grid');
-
-
-          if (facilityGrid) {
-
-            facilityGrid.innerHTML =
-              state.facilities.map((facility) => `
-
-                <div class="p-4 rounded-md bg-white border border-light-outline-variant flex items-start gap-3">
-
-                  <span class="material-symbols-outlined text-light-primary text-[22px] mt-0.5">
-                    ${K.escapeHtml(facility.icon)}
-                  </span>
-
-                  <div>
-
-                    <h3 class="font-title text-title-md text-light-on-surface">
-                      ${K.escapeHtml(facility.title)}
-                    </h3>
-
-                    <p class="text-body-md text-light-on-surface-variant mt-0.5">
-                      ${K.escapeHtml(facility.content)}
-                    </p>
-
-                  </div>
-
-                </div>
-
-              `).join('');
-
-          }
-
-
-
-          // =====================================
-          // PENGUMUMAN
-          // =====================================
-
-          const announcementList =
-            document.getElementById('announcement-list');
-
-
-          if (announcementList) {
-
-            announcementList.innerHTML =
-              state.announcements.map((announcement) => {
-
-                const badge =
-                  K.categoryBadgeInfo(announcement.category);
-
-
-                return `
-
-                  <article class="p-5 rounded-md bg-white border border-light-outline-variant flex flex-col gap-2">
-
-                    <div class="flex items-center justify-between gap-3">
-
-                      <h3 class="font-title text-title-md text-light-on-surface">
-                        ${K.escapeHtml(announcement.title)}
-                      </h3>
-
-                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full shrink-0 ${badge.cls} text-label-sm">
-                        ${badge.label}
-                      </span>
-
-                    </div>
-
-                    <p class="text-body-md text-light-on-surface-variant">
-                      ${K.escapeHtml(announcement.body)}
-                    </p>
-
-                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                      ${K.escapeHtml(announcement.created_at)}
-                    </span>
-
-                  </article>
-
-                `;
-
-              }).join('');
-
-          }
-
-
-
-          // =====================================
-          // TATA TERTIB
-          // =====================================
-
-          const rulesList =
-            document.getElementById('rules-list');
-
-
-          if (rulesList) {
-
-            rulesList.innerHTML =
-
-              state.rules.map((rule) => `
-
-                <li class="flex items-start gap-2.5">
-
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5">
-                    check_circle
-                  </span>
-
-                  <span>${K.escapeHtml(rule)}</span>
-
-                </li>
-
-              `).join('')
-
-              +
-
-              `
-
-                <li class="flex items-start gap-2.5">
-
-                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5">
-                    lock
-                  </span>
-
-                  <span>
-                    Tata tertib internal lengkap dan informasi khusus penghuni hanya dapat diakses oleh penghuni terverifikasi.
-                  </span>
-
-                </li>
-
-              `;
-
-          }
-
-
-        } catch (error) {
-
-          console.error(
-            'Gagal memuat data website Kost TinTin:',
-            error
-          );
-
-        }
-
-      } else {
-
-        console.warn(
-          'KostTintin data script tidak ditemukan. Pastikan assets/js/kost-data.js tersedia.'
-        );
-
-        const roomCard =
-          document.getElementById('room-type-card');
-
-        if (roomCard) {
-
-          roomCard.textContent =
-            'Data kamar belum dapat dimuat. Silakan hubungi pengelola Kost TinTin.';
-
-        }
-
-      }
-
-
-
-      // =====================================
-      // CHATBOT WEBSITE KE CLOUDFLARE WORKER
-      // =====================================
-
-      const CHAT_API_URL =
-        'https://kosttintin.025241461074.workers.dev/chat';
-
-
-      const chatBox =
-        document.getElementById('bot-chat-box');
-
-      const chatForm =
-        document.getElementById('bot-query-form');
-
-      const chatInput =
-        document.getElementById('bot-query-input');
-
-      const chatSubmit =
-        document.getElementById('bot-query-submit');
-
-      const chatStatus =
-        document.getElementById('chat-status');
-
-
-
-      // =====================================
-      // MENAMPILKAN PESAN CHAT
-      // =====================================
-
-      function addChatBubble(message, sender) {
-
-        const bubble =
-          document.createElement('div');
-
-
-        if (sender === 'user') {
-
-          bubble.className =
-            'self-end max-w-[88%] p-3 rounded-md bg-light-primary text-light-on-primary text-body-md whitespace-pre-line';
-
-        } else {
-
-          bubble.className =
-            'self-start max-w-[92%] p-3 rounded-md bg-white border border-light-outline-variant text-body-md text-light-on-surface whitespace-pre-line';
-
-        }
-
-
-        bubble.textContent = message;
-
-        chatBox.appendChild(bubble);
-
-        chatBox.scrollTop =
-          chatBox.scrollHeight;
-
-        return bubble;
-
-      }
-
-
-
-      // =====================================
-      // MENGIRIM PESAN KE CLOUDFLARE
-      // =====================================
-
-      async function sendChat(message) {
-
-        const trimmed =
-          String(message || '').trim();
-
-
-        if (!trimmed || !chatBox) {
-          return;
-        }
-
-
-        // Pesan pengguna
-        addChatBubble(trimmed, 'user');
-
-
-        // Indikator mengetik
-        const loadingBubble = addChatBubble(
-          'Tintint Kost Assistant sedang mengetik...',
-          'assistant'
-        );
-
-
-        if (chatInput) {
-          chatInput.disabled = true;
-        }
-
-        if (chatSubmit) {
-          chatSubmit.disabled = true;
-        }
-
-        if (chatStatus) {
-          chatStatus.textContent =
-            'Menghubungkan ke asisten Kost TinTin...';
-        }
-
-
-        try {
-
-          const response = await fetch(CHAT_API_URL, {
-
-            method: 'POST',
-
-            headers: {
-              'Content-Type': 'application/json'
-            },
-
-            body: JSON.stringify({
-              message: trimmed
-            })
-
-          });
-
-
-          let result;
-
-          try {
-
-            result = await response.json();
-
-          } catch (parseError) {
-
-            throw new Error(
-              'Server memberikan respons yang tidak dapat dibaca.'
-            );
-
-          }
-
-
-          if (
-            !response.ok ||
-            !result ||
-            result.ok !== true ||
-            typeof result.reply !== 'string'
-          ) {
-
-            throw new Error(
-              result && result.error
-                ? result.error
-                : 'Asisten belum dapat memproses pesan.'
-            );
-
-          }
-
-
-          // Jawaban Cloudflare
-          loadingBubble.textContent =
-            result.reply;
-
-
-          if (chatStatus) {
-
-            chatStatus.textContent =
-              'Terhubung ke Cloudflare Kost TinTin.';
-
-          }
-
-
-        } catch (error) {
-
-          console.error(
-            'Kost TinTin Cloudflare Chat:',
-            error
-          );
-
-
-          loadingBubble.textContent =
-            'Maaf, asisten sedang tidak dapat dihubungi. Silakan coba kembali atau lanjutkan percakapan melalui Telegram.';
-
-
-          if (chatStatus) {
-
-            chatStatus.textContent =
-              'Koneksi asisten bermasalah. Kamu dapat menggunakan Telegram sebagai alternatif.';
-
-          }
-
-
-        } finally {
-
-          if (chatInput) {
-
-            chatInput.disabled = false;
-            chatInput.focus();
-
-          }
-
-          if (chatSubmit) {
-            chatSubmit.disabled = false;
-          }
-
-          chatBox.scrollTop =
-            chatBox.scrollHeight;
-
-        }
-
-      }
-
-
-
-      // =====================================
-      // TOMBOL PERTANYAAN CEPAT
-      // =====================================
-
-      document.querySelectorAll('.bot-quick-btn').forEach((button) => {
-
-        button.addEventListener('click', () => {
-
-          sendChat(
-            button.getAttribute('data-q')
-          );
-
-        });
-
-      });
-
-
-
-      // =====================================
-      // FORM CHAT WEBSITE
-      // =====================================
-
-      if (chatForm && chatInput) {
-
-        chatForm.addEventListener('submit', (event) => {
-
-          event.preventDefault();
-
-          const message =
-            chatInput.value.trim();
-
-
-          if (!message) {
-            return;
-          }
-
-
-          chatInput.value = '';
-
-          sendChat(message);
-
-        });
-
-      }
-
-
-    })();
-  </script>
+</footer>
 
 </body>
 </html>
