@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Kost TinTin | Pusat Informasi Resmi</title>
-<meta name="description" content="Pusat informasi Kost TinTin, fasilitas, kamar, lokasi, kontak dan tata tertib penghuni.">
+
+<meta name="description" content="Pusat informasi resmi Kost TinTin. Informasi kamar, fasilitas, lokasi, kontak dan tata tertib penghuni.">
 
 <style>
 :root {
@@ -68,7 +69,7 @@ header {
 nav {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
 }
 
 nav a {
@@ -76,6 +77,7 @@ nav a {
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 nav a:hover {
@@ -105,6 +107,8 @@ nav a:hover {
     max-width: 720px;
 }
 
+/* BUTTON */
+
 .btn {
     display: inline-block;
     background: var(--green);
@@ -131,7 +135,7 @@ nav a:hover {
     background: #203b32;
 }
 
-/* FOTO UTAMA */
+/* HERO IMAGE */
 
 .hero-image {
     margin-top: 35px;
@@ -139,7 +143,7 @@ nav a:hover {
 
 .hero-image img {
     width: 100%;
-    max-height: 520px;
+    height: 420px;
     object-fit: cover;
     display: block;
     border-radius: 18px;
@@ -167,13 +171,15 @@ section {
     color: var(--muted);
 }
 
-/* CARD */
+/* GRID */
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 20px;
 }
+
+/* CARD */
 
 .card {
     background: var(--card);
@@ -196,9 +202,10 @@ section {
 .card p {
     color: #d2ddd7;
     overflow-wrap: anywhere;
+    margin-bottom: 8px;
 }
 
-/* GALERI FOTO */
+/* GALERI */
 
 .gallery {
     display: grid;
@@ -211,6 +218,12 @@ section {
     border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
+    transition: 0.3s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--light-green);
 }
 
 .gallery-card img {
@@ -224,11 +237,24 @@ section {
 .gallery-card h3 {
     padding: 15px 17px 3px;
     font-size: 18px;
+    color: var(--light-green);
 }
 
 .gallery-card p {
     padding: 0 17px 17px;
     color: var(--muted);
+    font-size: 14px;
+}
+
+/* NOTICE */
+
+.notice {
+    background: #20382f;
+    border-left: 4px solid var(--light-green);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #d5e5dc;
     font-size: 14px;
 }
 
@@ -261,16 +287,29 @@ section {
     margin-right: 12px;
 }
 
-/* INFORMASI TAMBAHAN */
+/* KONTAK */
 
-.notice {
-    background: #20382f;
-    border-left: 4px solid var(--light-green);
-    padding: 16px;
-    border-radius: 8px;
-    margin-top: 20px;
-    color: #d5e5dc;
-    font-size: 14px;
+.contact-links {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.whatsapp {
+    background: #087d52;
+}
+
+.whatsapp:hover {
+    background: #099b65;
+}
+
+.telegram {
+    background: #168ac4;
+}
+
+.telegram:hover {
+    background: #0875ae;
 }
 
 /* FOOTER */
@@ -295,17 +334,17 @@ footer strong {
         padding: 15px 5%;
         align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
     }
 
     nav {
         width: 100%;
-        gap: 16px;
+        gap: 17px;
         overflow-x: auto;
-        padding-bottom: 5px;
+        padding-bottom: 8px;
     }
 
     nav a {
-        white-space: nowrap;
         font-size: 13px;
     }
 
@@ -319,6 +358,10 @@ footer strong {
 
     .hero p {
         font-size: 16px;
+    }
+
+    .hero-image img {
+        height: 280px;
     }
 
     section {
@@ -336,6 +379,18 @@ footer strong {
     .gallery-card img {
         height: 210px;
     }
+
+    .contact-links .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
@@ -343,6 +398,7 @@ footer strong {
 <body>
 
 <!-- HEADER -->
+
 <header>
 
     <div class="logo">
@@ -359,8 +415,9 @@ footer strong {
 
 </header>
 
-<!-- BERANDA -->
 <main>
+
+<!-- BERANDA -->
 
 <div class="hero" id="beranda">
 
@@ -386,17 +443,21 @@ footer strong {
 
     </div>
 
+    <!-- FOTO UTAMA -->
+
     <div class="hero-image">
 
         <img
             src="images/images/kost-tintin-hero.jpg"
-            alt="Foto bangunan dan halaman Kost TinTin">
+            alt="Foto bangunan dan halaman Kost TinTin"
+            onerror="this.onerror=null;this.alt='Foto utama Kost TinTin belum tersedia';">
 
     </div>
 
 </div>
 
-<!-- GALERI -->
+<!-- GALERI FOTO -->
+
 <section id="galeri">
 
     <div class="section-heading">
@@ -412,11 +473,13 @@ footer strong {
 
     <div class="gallery">
 
+        <!-- KAMAR AC -->
+
         <div class="gallery-card">
 
             <img
                 src="images/images/room-ac.svg"
-                alt="Kamar kost dengan fasilitas AC"
+                alt="Ilustrasi kamar dengan fasilitas AC"
                 loading="lazy">
 
             <h3>Kamar AC</h3>
@@ -427,11 +490,13 @@ footer strong {
 
         </div>
 
+        <!-- KAMAR KIPAS -->
+
         <div class="gallery-card">
 
             <img
                 src="images/room-kipas.svg"
-                alt="Kamar kost dengan kipas angin"
+                alt="Ilustrasi kamar dengan kipas angin"
                 loading="lazy">
 
             <h3>Kamar Kipas</h3>
@@ -442,11 +507,13 @@ footer strong {
 
         </div>
 
+        <!-- DAPUR -->
+
         <div class="gallery-card">
 
             <img
                 src="images/facility-kitchen.svg"
-                alt="Fasilitas dapur kost"
+                alt="Ilustrasi fasilitas dapur kost"
                 loading="lazy">
 
             <h3>Fasilitas Dapur</h3>
@@ -461,14 +528,15 @@ footer strong {
     </div>
 
     <div class="notice">
-        Foto dan keterangan fasilitas ditampilkan sebagai
-        informasi awal. Ketersediaan kamar dan fasilitas
-        perlu dikonfirmasi langsung kepada pengelola.
+        Informasi foto dan fasilitas ditampilkan sebagai
+        gambaran awal. Ketersediaan kamar dan fasilitas
+        dapat dikonfirmasi langsung kepada pengelola.
     </div>
 
 </section>
 
 <!-- LOKASI DAN KONTAK -->
+
 <section id="lokasi">
 
     <div class="section-heading">
@@ -476,12 +544,15 @@ footer strong {
         <h2>Lokasi & Kontak Resmi</h2>
 
         <p>
-            Informasi alamat dan pengelola Kost TinTin.
+            Temukan alamat dan informasi kontak
+            pengelola Kost TinTin.
         </p>
 
     </div>
 
     <div class="grid">
+
+        <!-- ALAMAT -->
 
         <div class="card">
 
@@ -498,12 +569,14 @@ footer strong {
             <a
                 href="https://www.google.com/maps/search/?api=1&query=Kost+TinTin+Gondong+Donoharjo+Sleman"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="btn">
                 Buka Google Maps
             </a>
 
         </div>
+
+        <!-- KONTAK -->
 
         <div class="card">
 
@@ -514,16 +587,32 @@ footer strong {
             </p>
 
             <p>
-                Kontak WhatsApp:
-                Dapat dikonfirmasi langsung kepada pengelola.
+                WhatsApp: +62 813-9172-9208
             </p>
 
-            <p style="margin-top:10px;color:#8bd5bc;">
-                Silakan hubungi pengelola untuk informasi
-                kamar, fasilitas, dan pendaftaran.
-            </p>
+            <div class="contact-links">
+
+                <a
+                    href="https://wa.me/6281391729208"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn whatsapp">
+                    Chat WhatsApp
+                </a>
+
+                <a
+                    href="https://t.me/TintintKostBot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn telegram">
+                    Chat Telegram
+                </a>
+
+            </div>
 
         </div>
+
+        <!-- JAM LAYANAN -->
 
         <div class="card">
 
@@ -534,20 +623,28 @@ footer strong {
                 langsung kepada pengelola Kost TinTin.
             </p>
 
+            <p style="color:#8bd5bc;">
+                Silakan hubungi pengelola untuk
+                mendapatkan informasi lebih lanjut.
+            </p>
+
         </div>
 
     </div>
+
+    <!-- GOOGLE MAPS -->
 
     <div style="margin-top:35px;">
 
         <h3>Peta Lokasi Kost TinTin</h3>
 
         <p style="color:#b9c8c1;">
-            Lihat petunjuk lokasi melalui peta berikut.
+            Lihat petunjuk lokasi Kost TinTin melalui peta berikut.
         </p>
 
         <iframe
             class="map"
+            title="Peta lokasi Kost TinTin"
             src="https://maps.google.com/maps?q=Jl.%20Palagan%20Tentara%20Pelajar%2C%20Donoharjo%2C%20Ngaglik%2C%20Sleman%2C%20Yogyakarta&t=&z=15&ie=UTF8&iwloc=&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -559,6 +656,7 @@ footer strong {
 </section>
 
 <!-- TATA TERTIB -->
+
 <section id="aturan">
 
     <div class="section-heading">
@@ -566,8 +664,8 @@ footer strong {
         <h2>Tata Tertib Umum</h2>
 
         <p>
-            Pedoman untuk menjaga kenyamanan dan ketertiban
-            lingkungan Kost TinTin.
+            Pedoman untuk menjaga kenyamanan, kebersihan,
+            dan ketertiban lingkungan Kost TinTin.
         </p>
 
     </div>
@@ -604,12 +702,16 @@ footer strong {
                 Melaporkan kerusakan fasilitas kepada pengelola.
             </li>
 
+            <li>
+                Menjaga hubungan baik dengan sesama penghuni.
+            </li>
+
         </ul>
 
         <div class="notice">
-            Catatan: Daftar di atas merupakan contoh tata tertib
-            umum dan perlu disesuaikan dengan peraturan asli
-            yang ditetapkan oleh pemilik Kost TinTin.
+            Catatan: Tata tertib di atas merupakan contoh
+            aturan umum. Peraturan resmi tetap mengikuti
+            ketentuan yang ditetapkan oleh pemilik Kost TinTin.
         </div>
 
     </div>
@@ -619,6 +721,7 @@ footer strong {
 </main>
 
 <!-- FOOTER -->
+
 <footer>
 
     <p>
